@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite errors="0" failures="0" name="Autenticacion y acceso al catalogo de productos en Sauce Demo" skipped="0" tests="3" time="19.16" timestamp="2025-11-04 11:03:47"><testcase name="El usuario accede al catalogo tras autenticarse exitosamente"/></testsuite>
