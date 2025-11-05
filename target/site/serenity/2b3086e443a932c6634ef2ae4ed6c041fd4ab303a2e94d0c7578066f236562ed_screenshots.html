@@ -1,0 +1,497 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <title>Screenshots</title>
+
+    <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+<link rel="apple-touch-icon" sizes="57x57" href="apple-icon-57x57.png">
+<link rel="apple-touch-icon" sizes="60x60" href="apple-icon-60x60.png">
+<link rel="apple-touch-icon" sizes="72x72" href="apple-icon-72x72.png">
+<link rel="apple-touch-icon" sizes="76x76" href="apple-icon-76x76.png">
+<link rel="apple-touch-icon" sizes="114x114" href="apple-icon-114x114.png">
+<link rel="apple-touch-icon" sizes="120x120" href="apple-icon-120x120.png">
+<link rel="apple-touch-icon" sizes="144x144" href="apple-icon-144x144.png">
+<link rel="apple-touch-icon" sizes="152x152" href="apple-icon-152x152.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-icon-180x180.png">
+<link rel="icon" type="image/png" sizes="192x192"  href="android-icon-192x192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<meta name="msapplication-TileColor" content="#ffffff">
+<meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
+<meta name="theme-color" content="#ffffff"><link rel="stylesheet" href="bootstrap-icons/bootstrap-icons.css">
+<!-- JQuery -->
+<script type="text/javascript" src="scripts/jquery-3.7.1.min.js"></script><!-- Required Stylesheets -->
+<link href="bootstrap-treeview/dist/bootstrap-treeview.min.css" rel="stylesheet">
+
+<!-- Required Javascript -->
+<script src="bootstrap-treeview/dist/bootstrap-treeview.min.js"></script><!-- DataTables -->
+<link type="text/css" href="datatables/1.13.1/datatables.min.css" rel="stylesheet" />
+<script type="text/javascript" src="datatables/1.13.1/datatables.min.js"></script>
+<script type="text/javascript" src="datatables/1.13.1/time-elapsed-dhms.js"></script>
+
+<link href="bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<script src="bootstrap/js/bootstrap.min.js"></script>
+
+
+<script>
+    jQuery.fn.dataTable.ext.type.order['time-elapsed-dhms-pre'] = function(data) {
+
+        var matches = data.match(/^(\d+(?:\.\d+)?)\s*([a-z]+)/i);
+        var multipliers = {
+            ms: 1,
+            s: 1000,
+            m: 60000,
+            h: 3600000,
+            d: 86400000
+        };
+
+        if (matches) {
+            var multiplier = multipliers[matches[2].toLowerCase()];
+            return parseFloat(matches[1]) * multiplier;
+        } else {
+            return -1;
+        };
+    };
+</script>
+<link rel="stylesheet" href="css/core.css"/>
+<link rel="stylesheet" href="css/link.css"/>
+<link type="text/css" media="screen" href="css/screen.css" rel="Stylesheet"/>
+<!--CHART.JS-->
+<script src="chartjs/chart.js"></script>
+<script src="chartjs/chartjs-plugin-datalabels@2.0.0.min.js"></script>
+<script src="chartjs/patternomaly.min.js"></script>
+<script>
+    // Register the plugin to all charts:
+    Chart.register(ChartDataLabels);
+</script>
+
+    <!-- Swiper.js local styles and script -->
+    <link rel="stylesheet" href="swiper/swiper-bundle.min.css" />
+    <script src="swiper/swiper-bundle.min.js"></script>
+
+    <script type="text/javascript">
+        document.addEventListener("DOMContentLoaded", function () {
+            const urlParams = new URLSearchParams(window.location.search);
+            const startIndex = parseInt(urlParams.get("screenshot")) || 0;
+
+            new Swiper('.swiper', {
+                initialSlide: startIndex,
+                effect: 'fade',
+                speed: 200,
+                pagination: {
+                    el: ".swiper-pagination",
+                    clickable: true,
+                    renderBullet: function (index, className) {
+                        return '<span class="' + className + '">' + (index + 1) + "</span>";
+                    },
+                },
+                navigation: {
+                    nextEl: '.swiper-button-next',
+                    prevEl: '.swiper-button-prev'
+                },
+                keyboard: {
+                    enabled: true,
+                    onlyInViewport: true
+                }
+            });
+        });
+    </script>
+
+    <style>
+        .swiper {
+            width: 100%;
+            max-width: 800px;
+            margin: 20px auto;
+        }
+        .swiper-slide img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .swiper-slide img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .swiper-pagination-bullet {
+            width: 20px;
+            height: 20px;
+            text-align: center;
+            line-height: 20px;
+            font-size: 12px;
+            color: #000;
+            opacity: 1;
+            background: lightgrey;
+        }
+
+        .swiper-pagination-bullet-active {
+            color: #fff;
+            background: #007aff;
+        }
+    </style>
+</head>
+
+<body>
+<div id="topheader">
+    <div id="topbanner">
+        <div id="logo"><a href="index.html"><img src="images/serenity-logo.png" border="0"/></a></div>
+        <div id="projectname-banner" style="float:right">
+            <span class="projectname">
+                <span class="projecttitle">Sauce Demo</span>
+                <span class="projectsubtitle"></span>
+            </span>
+        </div>
+    </div>
+</div>
+
+<div class="middlecontent">
+    <div id="contenttop">
+        <div class="middlebg">
+            <span class="breadcrumbs">
+                <a href="index.html">Home</a>
+                > <span class="truncate-40"><a
+                    href="b8ae3f81323885d9d342fd70e78e1e38c771e442402c0db3af185e21ea0e782b.html">Checkout</a></span>
+                > <span class="truncate-60"><a
+                    href="2b3086e443a932c6634ef2ae4ed6c041fd4ab303a2e94d0c7578066f236562ed.html">Completar compra con diferentes usuarios </a></span>
+                > Screenshots
+            </span>
+        </div>
+        <div class="rightbg"></div>
+    </div>
+
+    <div class="clr"></div>
+
+    <!--/* starts second table*/-->
+<div>
+    <ul class="nav nav-tabs" role="tablist">
+        <li class="active">
+            <a href="#"><i class="bi bi-journal-check"></i> Overall Test Results</a>
+        </li>
+        <li >
+            <a href="capabilities.html"><i class="bi bi-journal-text"></i> Requirements</a>
+        </li>
+        <li >
+            <a href="576946480b52ad056d6f5bddf874399c83582ecf90963cc074a14c70580e7d9f.html"><i class="bi bi-chat-text"></i> Features</a>
+        </li>
+    </ul>
+    <span class="date-and-time"><a href="build-info.html"><i class="bi bi-info-circle"></i></a> Report generated 05-11-2025 10:48</span>
+    <br style="clear:left"/>
+</div>
+
+    <div class="clr"></div>
+
+
+    <div id="contentbody">
+        <div class="titlebar">
+            <div class="story-title">
+                <table class="outcome-header">
+                    <tr>
+                        <td>
+                            <div>
+                                <h3 class="discreet-story-header">
+                                    <i class="fs-2 bi bi-chat-left-quote large-icon"></i>
+                                    <span class="story-header-title">Proceso De Checkout Y Compra En Sauce Demo </span>
+                                    <span class="badge tag-badge" style="">Feature</span>
+                                </h3>
+
+                                <div class="discreet-requirement-narrative-title">
+                                Como usuario con productos en el carrito<br />
+Quiero completar el proceso de checkout<br />
+Para finalizar mi compra exitosamente
+                                </div>
+                            </div>
+
+                        </td>
+                        <td valign="top" align="right">
+                            <p class="tag">
+                                <span class="badge tag-badge" style="background:default;"
+                                    <i class="bi bi-tag-fill"></i>&nbsp;<a class="tagLink" style="background:default;" href="6c5512236937b92cd7a296b24edb966c2bd94be46b8910f8b129a42d6150eb25.html">1 To 10 Seconds
+                                        (Duration)
+                                </a>
+                                </span>
+                            </p>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <div class="story-title">
+                <table class="outcome-header">
+                    <tr>
+                        <td colspan="2" class="test-title-bar">
+                            <span class="outcome-icon"><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon fa-2x' title='SUCCESS'></i></a></span>
+                            <span class="test-case-title">
+                                <span class="success-color">Completar compra con diferentes usuarios
+                                    <span class="related-issue-title"></span>
+                                </span>
+                            </span>
+
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="clr"></div>
+
+    <div class="story-title">
+        <h3>Scenario:</h3>
+        <div class="scenario">When el usuario procede al checkout desde el carrito<br>And el usuario completa la informacion personal:<br><table class='embedded'><thead><th>firstName</th><th>lastName</th><th>postalCode</th></thead><tbody><tr><td>&lt;firstName&gt;</td><td>&lt;lastName&gt;</td><td>&lt;postalCode&gt;</td></tr></tbody></table><br>And el usuario continua al resumen de compra<br>And el usuario finaliza la compra<br>Then el usuario visualiza el mensaje "Thank you for your order!"</div>
+    </div>
+
+    <div id="beforetable"></div>
+    <div id="contenttilttle">
+    <!-- Swiper Carousel -->
+    <div class="swiper">
+        <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                    <img src="4e330fd8cd0d1afae04071fb92d313443563b8fb92e5cb2196b031ce17252c92.png" title=" 1: Completar compra con diferentes usuarios ({firstName=Maria, lastName=Rodriguez, postalCode=500001})" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="4e330fd8cd0d1afae04071fb92d313443563b8fb92e5cb2196b031ce17252c92.png" title=" Given el usuario esta autenticado en la aplicacion" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="4e330fd8cd0d1afae04071fb92d313443563b8fb92e5cb2196b031ce17252c92.png" title=" Usuario abrir navegador" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="4e330fd8cd0d1afae04071fb92d313443563b8fb92e5cb2196b031ce17252c92.png" title=" Usuario opens the browser at https://www.saucedemo.com/" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="4e330fd8cd0d1afae04071fb92d313443563b8fb92e5cb2196b031ce17252c92.png" title=" Usuario abrir navegador (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="b2cb1ee8d7412d64b8e6be9fdbd404a33c2b223695767a86e659cfb7da0b81ad.png" title=" Usuario enters 'standard_user' into Campo de nombre de usuario" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="7ef38b5c7d805f539c34a8ee9a0c2957d93fd06c3758d3e9a4f0cba428ace563.png" title=" Usuario enters 'secret_sauce' into Campo de contrase&Atilde;&plusmn;a" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="ce6fb65516725b9107398a0df4cac365f067e3781302d7539ffbc2327fc6d04f.png" title=" Usuario clicks on Bot&Atilde;&sup3;n de inicio de sesi&Atilde;&sup3;n" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="ce6fb65516725b9107398a0df4cac365f067e3781302d7539ffbc2327fc6d04f.png" title=" Given el usuario esta autenticado en la aplicacion (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="dbb2348274b259b68ea4b091739d348350e0045b95557c18f810e847de9c22f7.png" title=" And el usuario tiene productos en el carrito" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="dbb2348274b259b68ea4b091739d348350e0045b95557c18f810e847de9c22f7.png" title=" Usuario clicks on Bot&Atilde;&sup3;n agregar al carrito para Sauce Labs Backpack" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="dbb2348274b259b68ea4b091739d348350e0045b95557c18f810e847de9c22f7.png" title=" And el usuario tiene productos en el carrito (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="2060841ca130b7e0143b11e500e973c227474ae9b0e3ab7d5c50bb159a00f70b.png" title=" When el usuario procede al checkout desde el carrito" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="2060841ca130b7e0143b11e500e973c227474ae9b0e3ab7d5c50bb159a00f70b.png" title=" Usuario ir al carrito" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="2060841ca130b7e0143b11e500e973c227474ae9b0e3ab7d5c50bb159a00f70b.png" title=" Usuario clicks on Icono del carrito de compras" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="2060841ca130b7e0143b11e500e973c227474ae9b0e3ab7d5c50bb159a00f70b.png" title=" Usuario ir al carrito (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="579ab71b335a3ce4901b42969267adff14d150697119f777111b760f4825c81b.png" title=" Usuario ir al checkout" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="579ab71b335a3ce4901b42969267adff14d150697119f777111b760f4825c81b.png" title=" Usuario clicks on Bot&Atilde;&sup3;n para proceder al checkout" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="579ab71b335a3ce4901b42969267adff14d150697119f777111b760f4825c81b.png" title=" Usuario ir al checkout (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="579ab71b335a3ce4901b42969267adff14d150697119f777111b760f4825c81b.png" title=" When el usuario procede al checkout desde el carrito (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="ff7e89e9cd70a437ae8d40b01d33f52de3492ca4c82de8258633abe6f906c0f2.png" title=" And el usuario completa la informacion personal:
+| firstName | lastName | postalCode |
+| Maria | Rodriguez | 500001 |" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="ff7e89e9cd70a437ae8d40b01d33f52de3492ca4c82de8258633abe6f906c0f2.png" title=" Usuario enters 'Maria' into Campo First Name" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="5925204155dc3175f20fdfce5ab21247649f05003b62fa089036210c35893506.png" title=" Usuario enters 'Rodriguez' into Campo Last Name" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="cbebd3185fd7d4a9ba3c83260a93e052dda56b2ef5236814fb1ba67066f1019b.png" title=" Usuario enters '500001' into Campo Postal Code" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="ad8711060fbd49a0187fc294b570104479dff6d7c72a366e9fdbdcc94b3c03a1.png" title=" Usuario clicks on Bot&Atilde;&sup3;n Continue" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="ad8711060fbd49a0187fc294b570104479dff6d7c72a366e9fdbdcc94b3c03a1.png" title=" And el usuario completa la informacion personal:
+| firstName | lastName | postalCode |
+| Maria | Rodriguez | 500001 | (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="ad8711060fbd49a0187fc294b570104479dff6d7c72a366e9fdbdcc94b3c03a1.png" title=" And el usuario continua al resumen de compra" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="ad8711060fbd49a0187fc294b570104479dff6d7c72a366e9fdbdcc94b3c03a1.png" title=" Then El resumen de checkout es visible should be (true)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="ad8711060fbd49a0187fc294b570104479dff6d7c72a366e9fdbdcc94b3c03a1.png" title=" And el usuario continua al resumen de compra (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="c656f21f073366de84bb9b6f514878afbf7efb58c3609a8f0588b534bdccdd4b.png" title=" And el usuario finaliza la compra" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="c656f21f073366de84bb9b6f514878afbf7efb58c3609a8f0588b534bdccdd4b.png" title=" Usuario finalizar compra" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="c656f21f073366de84bb9b6f514878afbf7efb58c3609a8f0588b534bdccdd4b.png" title=" Usuario clicks on Bot&Atilde;&sup3;n Finish" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="c656f21f073366de84bb9b6f514878afbf7efb58c3609a8f0588b534bdccdd4b.png" title=" Usuario finalizar compra (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="c656f21f073366de84bb9b6f514878afbf7efb58c3609a8f0588b534bdccdd4b.png" title=" And el usuario finaliza la compra (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="c656f21f073366de84bb9b6f514878afbf7efb58c3609a8f0588b534bdccdd4b.png" title=" 1: Completar compra con diferentes usuarios ({firstName=Maria, lastName=Rodriguez, postalCode=500001})" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="c656f21f073366de84bb9b6f514878afbf7efb58c3609a8f0588b534bdccdd4b.png" title=" Then el usuario visualiza el mensaje &quot;Thank you for your order!&quot;" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="c656f21f073366de84bb9b6f514878afbf7efb58c3609a8f0588b534bdccdd4b.png" title=" Then El mensaje de confirmaci&amp;Atilde;&amp;sup3;n should be a string containing 'Thank you for your order!'" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="4e330fd8cd0d1afae04071fb92d313443563b8fb92e5cb2196b031ce17252c92.png" title=" 2: Completar compra con diferentes usuarios ({firstName=Carlos, lastName=Gomez, postalCode=760001})" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="4e330fd8cd0d1afae04071fb92d313443563b8fb92e5cb2196b031ce17252c92.png" title=" Given el usuario esta autenticado en la aplicacion" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="4e330fd8cd0d1afae04071fb92d313443563b8fb92e5cb2196b031ce17252c92.png" title=" Usuario abrir navegador" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="4e330fd8cd0d1afae04071fb92d313443563b8fb92e5cb2196b031ce17252c92.png" title=" Usuario opens the browser at https://www.saucedemo.com/" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="4e330fd8cd0d1afae04071fb92d313443563b8fb92e5cb2196b031ce17252c92.png" title=" Usuario abrir navegador (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="b2cb1ee8d7412d64b8e6be9fdbd404a33c2b223695767a86e659cfb7da0b81ad.png" title=" Usuario enters 'standard_user' into Campo de nombre de usuario" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="7ef38b5c7d805f539c34a8ee9a0c2957d93fd06c3758d3e9a4f0cba428ace563.png" title=" Usuario enters 'secret_sauce' into Campo de contrase&Atilde;&plusmn;a" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="ce6fb65516725b9107398a0df4cac365f067e3781302d7539ffbc2327fc6d04f.png" title=" Usuario clicks on Bot&Atilde;&sup3;n de inicio de sesi&Atilde;&sup3;n" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="ce6fb65516725b9107398a0df4cac365f067e3781302d7539ffbc2327fc6d04f.png" title=" Given el usuario esta autenticado en la aplicacion (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="dbb2348274b259b68ea4b091739d348350e0045b95557c18f810e847de9c22f7.png" title=" And el usuario tiene productos en el carrito" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="dbb2348274b259b68ea4b091739d348350e0045b95557c18f810e847de9c22f7.png" title=" Usuario clicks on Bot&Atilde;&sup3;n agregar al carrito para Sauce Labs Backpack" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="dbb2348274b259b68ea4b091739d348350e0045b95557c18f810e847de9c22f7.png" title=" And el usuario tiene productos en el carrito (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="2060841ca130b7e0143b11e500e973c227474ae9b0e3ab7d5c50bb159a00f70b.png" title=" When el usuario procede al checkout desde el carrito" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="2060841ca130b7e0143b11e500e973c227474ae9b0e3ab7d5c50bb159a00f70b.png" title=" Usuario ir al carrito" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="2060841ca130b7e0143b11e500e973c227474ae9b0e3ab7d5c50bb159a00f70b.png" title=" Usuario clicks on Icono del carrito de compras" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="2060841ca130b7e0143b11e500e973c227474ae9b0e3ab7d5c50bb159a00f70b.png" title=" Usuario ir al carrito (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="579ab71b335a3ce4901b42969267adff14d150697119f777111b760f4825c81b.png" title=" Usuario ir al checkout" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="579ab71b335a3ce4901b42969267adff14d150697119f777111b760f4825c81b.png" title=" Usuario clicks on Bot&Atilde;&sup3;n para proceder al checkout" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="579ab71b335a3ce4901b42969267adff14d150697119f777111b760f4825c81b.png" title=" Usuario ir al checkout (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="579ab71b335a3ce4901b42969267adff14d150697119f777111b760f4825c81b.png" title=" When el usuario procede al checkout desde el carrito (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="63bf07b3bca3f8999b4a302473ad03eb5a01966ac1bf98717219c7fede065e41.png" title=" And el usuario completa la informacion personal:
+| firstName | lastName | postalCode |
+| Carlos | Gomez | 760001 |" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="63bf07b3bca3f8999b4a302473ad03eb5a01966ac1bf98717219c7fede065e41.png" title=" Usuario enters 'Carlos' into Campo First Name" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="5e3dc04071b576ab86652f0b8daaec86e5ffca7b1b2056e6ba53a3657bf9987a.png" title=" Usuario enters 'Gomez' into Campo Last Name" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="70453d826ff4f02d059b269f7532ad510a20734fd6a31c4d486c75d670f19b68.png" title=" Usuario enters '760001' into Campo Postal Code" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="ad8711060fbd49a0187fc294b570104479dff6d7c72a366e9fdbdcc94b3c03a1.png" title=" Usuario clicks on Bot&Atilde;&sup3;n Continue" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="ad8711060fbd49a0187fc294b570104479dff6d7c72a366e9fdbdcc94b3c03a1.png" title=" And el usuario completa la informacion personal:
+| firstName | lastName | postalCode |
+| Carlos | Gomez | 760001 | (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="ad8711060fbd49a0187fc294b570104479dff6d7c72a366e9fdbdcc94b3c03a1.png" title=" And el usuario continua al resumen de compra" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="ad8711060fbd49a0187fc294b570104479dff6d7c72a366e9fdbdcc94b3c03a1.png" title=" Then El resumen de checkout es visible should be (true)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="ad8711060fbd49a0187fc294b570104479dff6d7c72a366e9fdbdcc94b3c03a1.png" title=" And el usuario continua al resumen de compra (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="c656f21f073366de84bb9b6f514878afbf7efb58c3609a8f0588b534bdccdd4b.png" title=" And el usuario finaliza la compra" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="c656f21f073366de84bb9b6f514878afbf7efb58c3609a8f0588b534bdccdd4b.png" title=" Usuario finalizar compra" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="c656f21f073366de84bb9b6f514878afbf7efb58c3609a8f0588b534bdccdd4b.png" title=" Usuario clicks on Bot&Atilde;&sup3;n Finish" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="c656f21f073366de84bb9b6f514878afbf7efb58c3609a8f0588b534bdccdd4b.png" title=" And el usuario finaliza la compra" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="c656f21f073366de84bb9b6f514878afbf7efb58c3609a8f0588b534bdccdd4b.png" title=" Usuario finalizar compra (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="c656f21f073366de84bb9b6f514878afbf7efb58c3609a8f0588b534bdccdd4b.png" title=" Then el usuario visualiza el mensaje &quot;Thank you for your order!&quot;" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="c656f21f073366de84bb9b6f514878afbf7efb58c3609a8f0588b534bdccdd4b.png" title=" Then El mensaje de confirmaci&amp;Atilde;&amp;sup3;n should be a string containing 'Thank you for your order!'" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="c656f21f073366de84bb9b6f514878afbf7efb58c3609a8f0588b534bdccdd4b.png" title=" Then el usuario visualiza el mensaje &quot;Thank you for your order!&quot; (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="c656f21f073366de84bb9b6f514878afbf7efb58c3609a8f0588b534bdccdd4b.png" title=" 2: Completar compra con diferentes usuarios ({firstName=Carlos, lastName=Gomez, postalCode=760001}) (completed): <span class='success-color'>SUCCESS</span>" width="0" />
+                </div>
+        </div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-pagination"></div>
+    </div>
+</div>
+<div id="beforefooter"></div>
+<div id="bottomfooter">
+    <span class="version">Serenity BDD version 4.2.30</span>
+</div>
+</body>
+</html>
